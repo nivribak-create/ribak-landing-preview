@@ -54,6 +54,14 @@ h2 {
   line-height: 0.98;
   text-align: center;
 }
+/* a small label over a section heading: it names the section, so the heading can make the claim */
+.kicker {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--muted);
+}
 .lead {
   margin: 10px auto 0;
   max-width: 44ch;
@@ -139,7 +147,7 @@ h2 {
     inset 0 0 0 118px var(--forest), inset 0 0 0 120px rgba(246, 243, 231, 0.1);
   pointer-events: none;
 }
-.hero__in { display: grid; gap: 12px; position: relative; }
+.hero__in { display: grid; gap: 8px; position: relative; }
 .hero__lead { text-align: center; }
 .brand {
   font-family: var(--display);
@@ -152,7 +160,7 @@ h2 {
 }
 .hero h1 {
   color: var(--cream);
-  font-size: clamp(2.5rem, 10.8vw, 3.25rem);
+  font-size: clamp(2.25rem, 9.2vw, 3rem);
   line-height: 1.02;
   word-spacing: 0.05em;
 }
@@ -163,14 +171,48 @@ h2 {
   line-height: 1.4;
 }
 
+/* the food itself on the first screen: two dishes and a customer's open box */
+.taste {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.taste img { width: 100%; height: 60px; object-fit: cover; }
+
+/* faces of named customers, for a visitor who did not arrive with an ad's quote */
+.known {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-top: 8px;
+  color: var(--cream);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.known[hidden] { display: none; }
+.known__faces { display: flex; }
+.known__faces img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--forest);
+}
+.known__faces img + img { margin-inline-start: -9px; }
+.known svg { color: var(--lemon); }
+
 /* the sentence from the ad she has just watched */
 .adq {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  margin: 0 0 12px;
-  padding: 8px 10px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
   background: rgba(246, 243, 231, 0.08);
   border: 1px solid rgba(246, 243, 231, 0.3);
   color: var(--cream);
@@ -179,10 +221,10 @@ h2 {
   cursor: pointer;
 }
 .adq[hidden] { display: none; }
-.adq__img { flex: none; width: 56px; height: 56px; object-fit: cover; }
+.adq__img { flex: none; width: 44px; height: 44px; object-fit: cover; }
 .adq__body { flex: 1; min-width: 0; }
-.adq__q { display: block; font-weight: 800; font-size: 1.0625rem; line-height: 1.25; }
-.adq__src { display: block; margin-top: 2px; font-size: 0.875rem; line-height: 1.3; opacity: 0.85; }
+.adq__q { display: block; font-weight: 800; font-size: 1rem; line-height: 1.25; }
+.adq__src { display: block; margin-top: 1px; font-size: 0.8125rem; line-height: 1.3; opacity: 0.85; }
 .adq__play { flex: none; color: var(--lemon); }
 
 /* ---------- the form ---------- */
@@ -192,9 +234,9 @@ h2 {
   position: relative;
   text-align: start;
 }
-.tag__body { padding: 12px 16px 14px; }
-.field { display: block; margin-bottom: 8px; }
-.field__label { display: block; font-size: 0.9375rem; font-weight: 800; margin-bottom: 2px; }
+.tag__body { padding: 10px 16px 14px; }
+.field { display: block; margin-bottom: 6px; }
+.field__label { display: block; font-size: 0.9375rem; font-weight: 800; line-height: 1.25; margin-bottom: 2px; }
 .field input {
   width: 100%;
   min-height: 48px;
@@ -339,7 +381,15 @@ h2 {
 .reels figure { flex: 0 0 72%; max-width: 300px; margin: 0; scroll-snap-align: start; }
 .reels video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
 .reels figcaption { margin-top: 8px; text-align: center; line-height: 1.3; }
-.reels figcaption b { display: block; font-weight: 800; font-size: 1.125rem; }
+.reels figcaption q {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  quotes: "״" "״";
+}
+.reels figcaption b { display: block; font-weight: 800; font-size: 1rem; }
 .reels figcaption span { display: block; font-size: 0.9375rem; opacity: 0.85; }
 
 /* ---------- questions ---------- */
@@ -394,6 +444,8 @@ h2 {
 }
 .steps__list h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.3; color: var(--ink); }
 .steps__list p { grid-column: 2; margin-top: 4px; }
+/* on a phone the dock already carries the button; this one is for wide screens */
+.steps__go { display: none; }
 
 /* ---------- the offer ---------- */
 .final {
@@ -483,6 +535,9 @@ h2 {
   }
   .hero h1 { font-size: clamp(3.6rem, 5.6vw, 4.6rem); }
   .hero__sub { font-size: 1.3125rem; max-width: 40ch; }
+  .taste { max-width: 520px; margin: 18px auto 0; gap: 10px; }
+  .taste img { height: 116px; }
+  .known { margin-top: 14px; font-size: 1.0625rem; }
   .brand { font-size: 2.25rem; margin-bottom: 18px; }
   .tag__body { padding: 22px 24px 20px; }
 
@@ -495,6 +550,7 @@ h2 {
 
   .qa { padding-block: 72px 60px; }
   .steps__list { grid-template-columns: repeat(2, 1fr); gap: 36px 48px; max-width: 900px; }
+  .steps__go { display: flex; max-width: 380px; margin: 40px auto 0; }
   .final { padding-block: 72px; }
 }
 

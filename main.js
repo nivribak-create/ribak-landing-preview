@@ -195,8 +195,8 @@
     // and the keyboard already are.
     function fail(el, msg) {
       errEl.textContent = msg;
-      if (el) { el.closest('.field').after(errEl); el.setAttribute('aria-invalid', 'true'); el.focus(); }
-      else btn.before(errEl);
+      if (el) { el.closest('.field').after(errEl); el.setAttribute('aria-invalid', 'true'); el.focus(); trackCustom('FormError'); }
+      else { btn.before(errEl); trackCustom('SendFail'); }
       errEl.hidden = false;
     }
     [nameEl, phoneEl].forEach(function (el) {
@@ -278,6 +278,7 @@
   if (dock && 'IntersectionObserver' in window) {
     // It takes her to the form nearest to where she is, cursor already in it.
     dock.addEventListener('click', function (e) {
+      trackCustom('DockTap');
       var best = null, bestD = Infinity;
       forms.forEach(function (f) {
         var d = Math.abs(f.getBoundingClientRect().top);
@@ -296,10 +297,31 @@
     forms.forEach(function (f) { io.observe(f); });
   }
 
+  // ---- how far she gets ----------------------------------------------------
+  // One event per section, the first time a real part of it is on her screen.
+  // Together with FormView and FormStart this says where visitors stop.
+  if ('IntersectionObserver' in window) {
+    var SEEN = { '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
+    var depth = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        trackCustom(en.target.getAttribute('data-seen'));
+        depth.unobserve(en.target);
+      });
+    }, { threshold: 0.15 });
+    Object.keys(SEEN).forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) { el.setAttribute('data-seen', SEEN[sel]); depth.observe(el); }
+    });
+  }
+  var knownLink = document.querySelector('[data-known]');
+  if (knownLink) knownLink.addEventListener('click', function () { trackCustom('FacesTap'); });
+
   // ---- videos: starting one stops the other ---------------------------------
   var vids = document.querySelectorAll('.reels video');
   vids.forEach(function (v) {
     v.addEventListener('play', function () {
+      trackCustom('VideoPlay');
       vids.forEach(function (o) { if (o !== v) o.pause(); });
     });
   });
@@ -315,6 +337,10 @@
     adq.querySelector('[data-adq-src]').textContent =
       (CONFIG.showCreatorNames ? ad.by + ', ' : '') + 'מהסרטון שראית. לחצי לצפייה.';
     adq.hidden = false;
+    // Her quote is already the proof on this screen; the customers' faces
+    // would only push the button down.
+    var known = document.querySelector('[data-known]');
+    if (known) known.hidden = true;
     if (player) {
       var slot = player.querySelector('[data-player-slot]');
       var closePlayer = function () {
@@ -322,6 +348,7 @@
         if (player.open && player.close) player.close(); else player.removeAttribute('open');
       };
       adq.addEventListener('click', function () {
+        trackCustom('AdVideoOpen');
         var v = document.createElement('video');
         v.src = ad.video;
         v.poster = ad.poster;

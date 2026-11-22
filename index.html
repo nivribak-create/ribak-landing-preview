@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Karantina:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261122">
 </head>
 <body>
 
@@ -35,6 +35,22 @@
       </button>
       <h1>ארוחות טעימות ומוכנות לנשים עסוקות<span>טריות, לכל השבוע.</span></h1>
       <p class="hero__sub">ביום ראשון זה מגיע עד פתח הבית שלך. כשתי דקות בתוך הקופסה (כן, מחממים בקופסה). בריא, ואת לא צריכה לדאוג לכלום.</p>
+      <!-- האוכל עצמו, כבר במסך הראשון: שתי מנות וקופסה פתוחה אצל לקוחה -->
+      <div class="taste">
+        <img src="assets/hero/dish-chicken.jpg" alt="חזה עוף בזיגוג חרדל ודבש עם אורז לבן וירקות" width="360" height="240" decoding="async">
+        <img src="assets/hero/box.jpg" alt="קופסה פתוחה של RIBAK עם מנה מוכנה" width="360" height="240" decoding="async">
+        <img src="assets/hero/dish-salmon.jpg" alt="סלמון בקראסט עשבים עם תפוחי אדמה, בטטה ושעועית ירוקה" width="360" height="240" decoding="async">
+      </div>
+      <!-- מי שלא הגיעה ממודעה עם ציטוט רואה כאן פנים של לקוחות; הקישור מוביל לסרטונים -->
+      <a class="known" href="#voices-h" data-known>
+        <span class="known__faces" aria-hidden="true">
+          <img src="assets/faces/danit.jpg" alt="" width="30" height="30">
+          <img src="assets/faces/moran.jpg" alt="" width="30" height="30">
+          <img src="assets/faces/nadir.jpg" alt="" width="30" height="30">
+        </span>
+        <span>לקוחות שלנו מספרים</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
     </div>
 
     <form class="tag" id="start" data-lead novalidate>
@@ -74,8 +90,8 @@
 <!-- ============ המנות, ואיך זה מגיע ============ -->
 <section class="menu" aria-labelledby="menu-h">
   <div class="wrap">
-    <h2 id="menu-h">חלק קטן מהמנות שיש לנו</h2>
-    <p class="lead">אין יותר חזה עוף יבש ואורז בלי טעם.</p>
+    <p class="kicker">חלק קטן מהמנות שיש לנו</p>
+    <h2 id="menu-h">אין יותר חזה עוף יבש ואורז בלי טעם</h2>
   </div>
   <div class="dishes" tabindex="0" role="region" aria-label="מנות מהתפריט, אפשר לגלול הצידה">
     <article class="dish">
@@ -131,35 +147,37 @@
       <video controls playsinline preload="none" poster="assets/video/story-5.jpg" width="540" height="960" aria-label="נדיר אליהו: זה החיים לפני והחיים אחרי">
         <source src="assets/video/story-5.mp4" type="video/mp4">
       </video>
-      <figcaption><b>נדיר אליהו</b><span>בלוגר אופנה</span></figcaption>
+      <figcaption><q>זה החיים לפני והחיים אחרי</q><b>נדיר אליהו</b><span>בלוגר אופנה</span></figcaption>
     </figure>
     <figure>
       <video controls playsinline preload="none" poster="assets/video/story-2.jpg" width="540" height="960" aria-label="דנית גרינברג: כולם התעלפו על האוכל">
         <source src="assets/video/story-2.mp4" type="video/mp4">
       </video>
-      <figcaption><b>דנית גרינברג</b><span>״האח הגדול״, ״המרוץ למיליון״</span></figcaption>
+      <figcaption><q>כולם התעלפו על האוכל</q><b>דנית גרינברג</b><span>״האח הגדול״, ״המרוץ למיליון״</span></figcaption>
     </figure>
     <figure>
       <video controls playsinline preload="none" poster="assets/video/story-3.jpg" width="540" height="960" aria-label="מורן שטרום: בדקנו את הטעמים, המחירים וחומרי הגלם">
         <source src="assets/video/story-3.mp4" type="video/mp4">
       </video>
-      <figcaption><b>מורן שטרום</b><span>נטורופתית</span></figcaption>
+      <figcaption><q>בדקנו את הטעמים, המחירים וחומרי הגלם</q><b>מורן שטרום</b><span>נטורופתית</span></figcaption>
     </figure>
     <figure>
       <video controls playsinline preload="none" poster="assets/video/story-4.jpg" width="540" height="960" aria-label="מעיין שריג: זה גם נראה ממש טעים">
         <source src="assets/video/story-4.mp4" type="video/mp4">
       </video>
-      <figcaption><b>מעיין שריג</b><span>סמנכ״לית במטא ישראל</span></figcaption>
+      <figcaption><q>זה גם נראה ממש טעים</q><b>מעיין שריג</b><span>סמנכ״לית במטא ישראל</span></figcaption>
     </figure>
     <figure>
       <video controls playsinline preload="none" poster="assets/video/story-1.jpg" width="540" height="960" aria-label="כל יום ראשון אני מקבלת את הארוחות לכל השבוע">
         <source src="assets/video/story-1.mp4" type="video/mp4">
       </video>
+      <figcaption><q>כל יום ראשון אני מקבלת את הארוחות לכל השבוע</q></figcaption>
     </figure>
     <figure>
       <video controls playsinline preload="none" poster="assets/video/ugc-2.jpg" width="540" height="960" aria-label="חלום שמישהו יבשל לנו לכל השבוע">
         <source src="assets/video/ugc-2.mp4" type="video/mp4">
       </video>
+      <figcaption><q>חלום שמישהו יבשל לנו לכל השבוע</q></figcaption>
     </figure>
     <figure>
       <video controls playsinline preload="none" poster="assets/video/ugc-1.jpg" width="540" height="960" aria-label="הקופסה, המדבקה והערכים שעליה">
@@ -168,6 +186,32 @@
     </figure>
   </div>
   <!-- צילומי מסך של המלצות: להוסיף כאן כשיגיעו לתיקייה assets/reviews -->
+</section>
+
+<!-- ============ איך זה עובד ============ -->
+<section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h">מהרגע שהשארת פרטים ועד שהמקרר מלא</h2>
+    <ol class="steps__list">
+      <li>
+        <h3>משאירה שם וטלפון</h3>
+        <p>מישהו מהצוות שלנו חוזר אלייך, בשעה שנוח לך לדבר.</p>
+      </li>
+      <li>
+        <h3>מדברים כ־10 דקות בטלפון</h3>
+        <p>שואלים מה את אוכלת היום ומה היית רוצה שישתנה, ובוחרים יחד את המנות לשבוע הראשון.</p>
+      </li>
+      <li>
+        <h3>יום ראשון בבוקר, המשלוח בדלת</h3>
+        <p>בין 07:00 ל־10:00 מגיעות כל המנות של השבוע. כשתי דקות במיקרוגל, בתוך הקופסה, ויש ארוחה.</p>
+      </li>
+      <li>
+        <h3>אחרי שטעמת, מחליטים יחד</h3>
+        <p>מתקשרים לשמוע איך היה. אם ממשיכים, מנויה קבועה מקבלת 5% הנחה על כל הזמנה, ויכולה לדלג על שבוע עד יום רביעי ב־23:00.</p>
+      </li>
+    </ol>
+    <a class="btn steps__go" href="#start">אני רוצה לנסות שבוע אחד</a>
+  </div>
 </section>
 
 <!-- ============ שאלות ============ -->
@@ -222,31 +266,6 @@
       <summary>לאן אתם מגיעים?</summary>
       <p>לכל האזור שבין אשדוד לנתניה, ולא מזרחית מראש העין. אם את לא בטוחה שהכתובת שלך בפנים, השאירי פרטים ונבדוק.</p>
     </details>
-  </div>
-</section>
-
-<!-- ============ איך זה עובד ============ -->
-<section class="steps" aria-labelledby="steps-h">
-  <div class="wrap">
-    <h2 id="steps-h">מהרגע שהשארת פרטים ועד שהמקרר מלא</h2>
-    <ol class="steps__list">
-      <li>
-        <h3>משאירה שם וטלפון</h3>
-        <p>מישהו מהצוות שלנו חוזר אלייך, בשעה שנוח לך לדבר.</p>
-      </li>
-      <li>
-        <h3>מדברים כ־10 דקות בטלפון</h3>
-        <p>שואלים מה את אוכלת היום ומה היית רוצה שישתנה, ובוחרים יחד את המנות לשבוע הראשון.</p>
-      </li>
-      <li>
-        <h3>יום ראשון בבוקר, המשלוח בדלת</h3>
-        <p>בין 07:00 ל־10:00 מגיעות כל המנות של השבוע. כשתי דקות במיקרוגל, בתוך הקופסה, ויש ארוחה.</p>
-      </li>
-      <li>
-        <h3>אחרי שטעמת, מחליטים יחד</h3>
-        <p>מתקשרים לשמוע איך היה. אם ממשיכים, מנויה קבועה מקבלת 5% הנחה על כל הזמנה, ויכולה לדלג על שבוע עד יום רביעי ב־23:00.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -316,6 +335,6 @@
   <div data-player-slot></div>
 </dialog>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=20261122" defer></script>
 </body>
 </html>
