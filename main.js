@@ -111,6 +111,15 @@
       .map(function (k) { return params.get(k) ? k.replace('utm_', '') + ': ' + params.get(k) : ''; })
       .filter(Boolean).join(' · ');
     out.notes = ('דף נחיתה' + (utm ? ' · ' + utm : '')).slice(0, 480);
+    // Meta's own browser ids. With them the CRM can later tell Meta "this lead
+    // turned out to be a good one" and Meta can match it to the ad click.
+    try {
+      var ck = function (n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+      var fbp = ck('_fbp'), fbc = ck('_fbc'), fbclid = params.get('fbclid');
+      if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      if (fbp) out.fbp = fbp.slice(0, 200);
+      if (fbc) out.fbc = fbc.slice(0, 500);
+    } catch (e) { /* a lead without them is still a lead */ }
     return out;
   }
 
@@ -195,10 +204,20 @@
     // and the keyboard already are.
     function fail(el, msg) {
       errEl.textContent = msg;
-      if (el) { el.closest('.field').after(errEl); el.setAttribute('aria-invalid', 'true'); el.focus(); trackCustom('FormError'); }
+      if (el && el.closest('.field')) { el.closest('.field').after(errEl); el.setAttribute('aria-invalid', 'true'); el.focus(); trackCustom('FormError'); }
+      // an unanswered question: the message goes right under it
+      else if (el) { el.after(errEl); el.setAttribute('aria-invalid', 'true'); el.scrollIntoView({ block: 'center' }); trackCustom('FormError'); }
       else { btn.before(errEl); trackCustom('SendFail'); }
       errEl.hidden = false;
     }
+    // The screening questions: one tap each, and every one must be answered.
+    var asks = form.querySelectorAll('[data-ask]');
+    asks.forEach(function (group) {
+      group.addEventListener('change', function () {
+        group.removeAttribute('aria-invalid');
+        errEl.hidden = true;
+      });
+    });
     [nameEl, phoneEl].forEach(function (el) {
       el.addEventListener('input', function () {
         el.removeAttribute('aria-invalid');
@@ -215,14 +234,18 @@
       if (!name) return fail(nameEl, 'חסר שם. איך לפנות אלייך?');
       if (!phone) return fail(phoneEl, 'המספר לא נראה כמו נייד ישראלי. צריך 10 ספרות שמתחילות ב-05.');
 
+      var answers = [];
+      for (var i = 0; i < asks.length; i++) {
+        var picked = asks[i].querySelector('input:checked');
+        if (!picked) return fail(asks[i], 'חסרה תשובה לשאלה הזאת.');
+        answers.push(asks[i].getAttribute('data-ask') + ': ' + picked.value);
+      }
+
       var payload = attribution();
       payload.name = name;
       payload.phone = phone;
-      // The optional one-tap answers travel in the note the rep reads before calling.
-      var tried = form.querySelector('input[name=tried]:checked');
-      var when = form.querySelector('input[name=when]:checked');
-      if (tried) payload.notes += ' · הזמינה בעבר ארוחות מוכנות: ' + tried.value;
-      if (when) payload.notes += ' · נוח לה לדבר: ' + when.value;
+      // Her answers travel in the note the rep reads before calling.
+      if (answers.length) payload.notes += ' · ' + answers.join(' · ');
       payload.notes = payload.notes.slice(0, 480);
       // Marketing messages are asked about on the thank-you, after she is in.
       payload.consent = false;
@@ -264,7 +287,8 @@
     });
   });
 
-  // FormView: the first form is actually on her screen.
+  // FormView: the form is actually on her screen. Since 2026-11-30 the only
+  // form is at the bottom of the page, so this now counts who reached it.
   if (forms.length && 'IntersectionObserver' in window) {
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -301,7 +325,7 @@
   // One event per section, the first time a real part of it is on her screen.
   // Together with FormView and FormStart this says where visitors stop.
   if ('IntersectionObserver' in window) {
-    var SEEN = { '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
+    var SEEN = { '.how': 'SeenHow', '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
     var depth = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
