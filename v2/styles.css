@@ -314,6 +314,13 @@ h2 {
   to { transform: rotate(-7deg) scale(1); opacity: 1; }
 }
 
+/* ---------- what this is: one delivery a week, not a restaurant ---------- */
+.what { padding-block: 34px 38px; }
+.what__list { margin: 18px auto 0; max-width: 920px; display: grid; gap: 14px; text-align: center; }
+.what__list h3 { font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--ink); }
+.what__list p { margin: 2px auto 0; max-width: 34ch; }
+.what__not { margin: 20px auto 0; max-width: 40ch; text-align: center; font-weight: 800; color: var(--ink); }
+
 /* ---------- menu ---------- */
 .menu { background: var(--surface); padding-block: 44px; }
 .dishes {
@@ -541,6 +548,8 @@ h2 {
   .tag__body { padding: 22px 24px 20px; }
 
   .menu, .voices, .steps { padding-block: 68px; }
+  .what { padding-block: 60px 64px; }
+  .what__list { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .dishes, .reels { max-width: var(--max); margin-inline: auto; overflow: visible; }
   .dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
   .dish { max-width: none; }

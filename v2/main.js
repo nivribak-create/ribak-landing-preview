@@ -111,6 +111,15 @@
       .map(function (k) { return params.get(k) ? k.replace('utm_', '') + ': ' + params.get(k) : ''; })
       .filter(Boolean).join(' · ');
     out.notes = ('דף נחיתה' + (utm ? ' · ' + utm : '')).slice(0, 480);
+    // Meta's own browser ids. With them the CRM can later tell Meta "this lead
+    // turned out to be a good one" and Meta can match it to the ad click.
+    try {
+      var ck = function (n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+      var fbp = ck('_fbp'), fbc = ck('_fbc'), fbclid = params.get('fbclid');
+      if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      if (fbp) out.fbp = fbp.slice(0, 200);
+      if (fbc) out.fbc = fbc.slice(0, 500);
+    } catch (e) { /* a lead without them is still a lead */ }
     return out;
   }
 
@@ -316,7 +325,7 @@
   // One event per section, the first time a real part of it is on her screen.
   // Together with FormView and FormStart this says where visitors stop.
   if ('IntersectionObserver' in window) {
-    var SEEN = { '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
+    var SEEN = { '.what': 'SeenWhat', '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
     var depth = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
