@@ -34,7 +34,6 @@ body {
   font-family: var(--text);
   font-size: 1.125rem;
   line-height: 1.6;
-  padding-bottom: 76px; /* room for the mobile dock */
 }
 
 img, video { max-width: 100%; height: auto; display: block; }
@@ -278,7 +277,10 @@ h2 {
   font-size: 1rem;
 }
 .pick--stack label { flex: 1; }
-.pick--stack label span { width: 100%; }
+.pick--stack label span { width: 100%; min-width: 0; padding-inline: 6px; white-space: nowrap; }
+.pick--stack { margin: 12px 0 14px; }
+.pick--stack .pick__q { font-size: 1rem; }
+.pick[aria-invalid="true"] .pick__q { color: var(--chili); }
 .pick input:checked + span { background: var(--forest); border-color: var(--forest); color: var(--cream); font-weight: 800; }
 .pick input:focus-visible + span { outline: 3px solid var(--turmeric); outline-offset: 2px; }
 
@@ -524,15 +526,12 @@ h2 {
 /* ---------- wider screens ---------- */
 @media (min-width: 860px) {
   :root { --gutter: 32px; }
-  body { font-size: 1.1875rem; padding-bottom: 0; }
+  body { font-size: 1.1875rem; }
   .dock { display: none; }
 
   .hero { padding-block: 40px 64px; }
-  .hero__in {
-    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
-    align-items: center;
-    gap: 56px;
-  }
+  /* no form beside the text since 2026-11-30: one centred column */
+  .hero__in { max-width: 760px; }
   .hero h1 { font-size: clamp(3.6rem, 5.6vw, 4.6rem); }
   .hero__sub { font-size: 1.3125rem; max-width: 40ch; }
   .taste { max-width: 520px; margin: 18px auto 0; gap: 10px; }
