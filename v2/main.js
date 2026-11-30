@@ -325,7 +325,7 @@
   // One event per section, the first time a real part of it is on her screen.
   // Together with FormView and FormStart this says where visitors stop.
   if ('IntersectionObserver' in window) {
-    var SEEN = { '.what': 'SeenWhat', '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
+    var SEEN = { '.how': 'SeenHow', '.menu': 'SeenMenu', '.voices': 'SeenVideos', '.steps': 'SeenSteps', '.qa': 'SeenQuestions', '.final': 'SeenFinalForm' };
     var depth = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;

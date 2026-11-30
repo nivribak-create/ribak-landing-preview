@@ -16,7 +16,8 @@
   --chili: #b8321b;
   --ok: #1e6b43;
 
-  --display: "Karantina", "Arial Narrow", sans-serif;
+  --wordmark: "Karantina", "Arial Narrow", sans-serif;
+  --display: "Rubik", "Assistant", Arial, sans-serif;
   --text: "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   --gutter: 20px;
@@ -44,13 +45,13 @@ a { color: inherit; }
 
 h1, h2 {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink);
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(2.2rem, 8.6vw, 3.1rem);
-  line-height: 0.98;
+  font-size: clamp(1.5rem, 6.4vw, 2.25rem);
+  line-height: 1.2;
   text-align: center;
 }
 /* a small label over a section heading: it names the section, so the heading can make the claim */
@@ -149,7 +150,7 @@ h2 {
 .hero__in { display: grid; gap: 8px; position: relative; }
 .hero__lead { text-align: center; }
 .brand {
-  font-family: var(--display);
+  font-family: var(--wordmark);
   font-weight: 700;
   font-size: 1.75rem;
   line-height: 1;
@@ -159,25 +160,24 @@ h2 {
 }
 .hero h1 {
   color: var(--cream);
-  font-size: clamp(2.25rem, 9.2vw, 3rem);
-  line-height: 1.02;
-  word-spacing: 0.05em;
+  font-size: clamp(1.75rem, 7.4vw, 2.5rem);
+  line-height: 1.16;
 }
 .hero h1 span { display: block; color: var(--lemon); }
 .hero__sub {
-  margin: 8px auto 0;
-  font-size: 1.0625rem;
-  line-height: 1.4;
+  margin: 10px auto 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
 }
 
-/* the food itself on the first screen: two dishes and a customer's open box */
-.taste {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 8px;
+/* one clear photo of the box on the first screen */
+.hero__photo {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: 14px auto 0;
 }
-.taste img { width: 100%; height: 60px; object-fit: cover; }
 
 /* faces of named customers, for a visitor who did not arrive with an ad's quote */
 .known {
@@ -290,11 +290,11 @@ h2 {
 .tag__thanks {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 3rem;
-  line-height: 0.92;
+  font-size: 2rem;
+  line-height: 1.1;
   color: var(--ink);
   margin-bottom: 8px;
-  max-width: 12ch;
+  max-width: 14ch;
 }
 .tag__wa { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .stamp {
@@ -314,12 +314,26 @@ h2 {
   to { transform: rotate(-7deg) scale(1); opacity: 1; }
 }
 
-/* ---------- what this is: one delivery a week, not a restaurant ---------- */
-.what { padding-block: 34px 38px; }
-.what__list { margin: 18px auto 0; max-width: 920px; display: grid; gap: 14px; text-align: center; }
-.what__list h3 { font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--ink); }
-.what__list p { margin: 2px auto 0; max-width: 34ch; }
-.what__not { margin: 20px auto 0; max-width: 40ch; text-align: center; font-weight: 800; color: var(--ink); }
+/* ---------- how it works: three steps, a photo each ---------- */
+.how { padding-block: 36px 40px; }
+.how__list {
+  counter-reset: how;
+  margin: 20px auto 0;
+  max-width: 980px;
+  display: grid;
+  gap: 16px;
+}
+.how__list li {
+  counter-increment: how;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.how__list img { width: 112px; height: 112px; object-fit: cover; }
+.how__list h3 { font-weight: 800; font-size: 1.1875rem; line-height: 1.3; color: var(--ink); }
+.how__list h3::before { content: counter(how) ". "; }
+.how__list p { margin-top: 2px; }
 
 /* ---------- menu ---------- */
 .menu { background: var(--surface); padding-block: 44px; }
@@ -350,8 +364,8 @@ h2 {
 .dish__nums b {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 2.125rem;
-  line-height: 0.9;
+  font-size: 1.5rem;
+  line-height: 1.1;
   color: var(--ink);
 }
 .menu__more { margin: 24px auto 0; max-width: 60ch; text-align: center; }
@@ -447,8 +461,8 @@ h2 {
   grid-row: span 2;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 4rem;
-  line-height: 0.8;
+  font-size: 2.5rem;
+  line-height: 0.95;
   color: var(--ink);
 }
 .steps__list h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.3; color: var(--ink); }
@@ -468,7 +482,7 @@ h2 {
 #start { scroll-margin-top: 12px; }
 .final__in { display: grid; gap: 22px; position: relative; max-width: 520px; }
 .final__copy { text-align: center; }
-.final h2 { color: var(--cream); font-size: clamp(2.6rem, 10.5vw, 3.6rem); }
+.final h2 { color: var(--cream); }
 .final__copy p { margin-top: 12px; font-size: 1.1875rem; }
 
 /* ---------- footer ---------- */
@@ -539,17 +553,18 @@ h2 {
   .hero { padding-block: 40px 64px; }
   /* no form beside the text since 2026-11-30: one centred column */
   .hero__in { max-width: 760px; }
-  .hero h1 { font-size: clamp(3.6rem, 5.6vw, 4.6rem); }
+  .hero h1 { font-size: clamp(2.5rem, 4vw, 3.25rem); }
   .hero__sub { font-size: 1.3125rem; max-width: 40ch; }
-  .taste { max-width: 520px; margin: 18px auto 0; gap: 10px; }
-  .taste img { height: 116px; }
+  .hero__photo { max-width: 560px; margin-top: 22px; }
   .known { margin-top: 14px; font-size: 1.0625rem; }
   .brand { font-size: 2.25rem; margin-bottom: 18px; }
   .tag__body { padding: 22px 24px 20px; }
 
   .menu, .voices, .steps { padding-block: 68px; }
-  .what { padding-block: 60px 64px; }
-  .what__list { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .how { padding-block: 60px 64px; }
+  .how__list { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .how__list li { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+  .how__list img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
   .dishes, .reels { max-width: var(--max); margin-inline: auto; overflow: visible; }
   .dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
   .dish { max-width: none; }
